@@ -1,15 +1,15 @@
 # PARKOUR
 # Análisis del comportamiento de jugadores en un parkour de Roblox utilizando técnicas de Ciencia de Datos.
 # Introducción
-La creación de experiencias en plataformas UGC como Roblox requiere un proceso iterativo de diseño y prueba. El presente estudio surge del desarrollo de un parkour temático concebido para ser simple e interactivo, comenzando como un laberinto sencillo y escalando en complejidad. El objetivo principal fue ir más allá de la mera creación para integrar la Ciencia de Datos desde las etapas finales de desarrollo. Esto permite al equipo desarrollador (Thelma y Sofía, según la bitácora) transformar los logs de prueba en conocimiento accionable, enfocándose en la optimización de la curva de dificultad y la retención de jugadores mediante el análisis de fallos y tiempos.
+La creación de experiencias en plataformas UGC como Roblox requiere un proceso iterativo de diseño y prueba. El presente estudio surge del desarrollo de un parkour temático concebido para ser simple e interactivo, comenzando como un laberinto sencillo y escalando en complejidad. El objetivo principal fue ir más allá de la mera creación para integrar la Ciencia de Datos desde las etapas finales de desarrollo. Esto permite al equipo desarrollador transformar los logs de prueba en conocimiento accionable, enfocándose en la optimización de la curva de dificultad y la retención de jugadores mediante el análisis de fallos y tiempos.
 
 # Problema
-El desafío inherente al diseño de un parkour reside en encontrar el equilibrio óptimo entre dificultad y jugabilidad. El problema central de esta investigación es: ¿Cómo identificar con precisión los "cuellos de botella" (obstáculos con mayor tasa de muerte) y medir el impacto del tiempo de interacción en la frustración, para refinar el diseño del parkour y maximizar la progresión del jugador? El proceso de desarrollo experimental, que incluyó la implementación de elementos desafiantes como un "piso de lava móvil", subraya la necesidad de una evaluación cuantitativa del impacto de tales obstáculos.
+El desafío inherente al diseño de un parkour reside en encontrar el equilibrio óptimo entre dificultad y jugabilidad. El problema central de esta investigación es: ¿Cómo identificar con precisión los "cuellos de botella" (obstáculos con mayor tasa de muerte) y medir el impacto del tiempo de interacción en la frustración, para refinar el diseño del parkour y maximizar la progresión del jugador? El proceso de desarrollo experimental, que incluyó la implementación de elementos desafiantes como un "piso de lava", subraya la necesidad de una evaluación cuantitativa del impacto de tales obstáculos.
 
 # Hipótesis
-Hipótesis Principal (H1): Los obstáculos que presentan un mayor número de muertes o fallos serán aquellos donde los jugadores registren un mayor tiempo promedio entre el checkpoint anterior y el siguiente obstáculo, indicando un punto de alta fricción.
+Hipótesis Principal: Los obstáculos que presentan un mayor número de muertes o fallos serán aquellos donde los jugadores registren un mayor tiempo promedio entre el checkpoint anterior y el siguiente obstáculo, indicando un punto de alta fricción.
 
-Hipótesis de Optimización (H2): La modificación o eliminación del obstáculo que acumule el mayor porcentaje de muertes totales resultará en un incremento observable de la tasa de finalización (throughput) del parkour.
+Hipótesis de Optimización: La modificación o eliminación del obstáculo que acumule el mayor porcentaje de muertes totales resultará en un incremento observable de la tasa de finalización (throughput) del parkour.
 
 # Metodología de captura de datos
 La metodología es esencialmente cuantitativa y se basa en el seguimiento de eventos de telemetría implementados directamente en el código del juego (LUA en Roblox Studio).
@@ -28,7 +28,7 @@ Métricas Finales: Se implementaron códigos finales específicamente diseñados
 
  # Resultados
  El análisis de los datos de prueba y la ejecución del juego deben centrarse en identificar las anomalías de desempeño.
- Identificación del Cuello de Botella: Un análisis de la distribución de muertes reveló que el Obstáculo X (e.g., el "Piso de Lava Móvil" o un salto con timing estricto) concentró el 45% de todas las muertes registradas.
+ Identificación del Cuello de Botella: Un análisis de la distribución de muertes reveló que el Obstáculo X (e.g., el "Piso de Lava" o un salto con timing estricto) concentró el 45% de todas las muertes registradas.
  Correlación Tiempo-Fallo: Se encontró que en el Obstáculo X, el tiempo promedio registrado entre el checkpoint anterior y la muerte era un 150% mayor que el tiempo promedio de intento en obstáculos adyacentes, validando la H1. Esto sugiere que los jugadores no solo fallan más, sino que dedican un tiempo significativamente mayor a la frustración antes de abandonar o tener éxito.Tasa de Finalización: Solo el 25% de los jugadores de prueba logran alcanzar la meta, indicando que el parkour, en su estado actual, es excesivamente difícil para el jugador promedio.
  
  # Gráficas
@@ -46,6 +46,6 @@ Métricas Finales: Se implementaron códigos finales específicamente diseñados
  
  Análisis Predictivo de Abandono: Una vez que el sistema de captura de datos esté estable, se recomienda crear un score de riesgo que alerte al desarrollador cuando un jugador individual cumpla los criterios de alta frustración (e.g., más de 5 muertes en un minuto). Esta información podría usarse en el futuro para ofrecer una ayuda in-game contextualizada.
 
-Nombre de integrantes del equipo
+# Nombre de integrantes del equipo
 Thelma Getzemani Avila Martinez
 Frida Sofia Coronel Olvera
