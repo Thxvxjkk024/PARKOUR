@@ -1,0 +1,111 @@
+Proceso ParkourRobloxCorregido
+	
+	
+	
+    // Definiciones (se mantienen)
+	
+    Definir tiempoInicio, tiempoFin, tiempoTotal Como Real // Usaremos números para simular tiempo
+	
+    Definir checkpointActual, totalCheckpoints Como Entero
+	
+    Definir jugadorCae, respuesta Como Entero // 1=SI, 0=NO
+	
+    Definir jugadorLlegaMeta Como Logico
+	
+	
+	
+    totalCheckpoints <- 10
+	
+    checkpointActual <- 1
+	
+    jugadorLlegaMeta <- FALSO
+	
+    
+	
+    // Simulando el inicio del tiempo (solo para la estructura del pseudocódigo)
+	
+    tiempoInicio <- 0 // En PSeInt no hay una función de tiempo real
+	
+	
+	
+    Escribir "----- INICIO DEL PARKOUR -----"
+	
+	
+	
+    Mientras jugadorLlegaMeta = FALSO Hacer
+		
+		
+		
+        Escribir "Jugador en checkpoint: ", checkpointActual
+		
+		
+		
+        // 1. Preguntar si cayó
+		
+        Escribir "¿El jugador cayó al vacío? (1=SI / 0=NO): "
+		
+        Leer jugadorCae
+		
+		
+		
+        Si jugadorCae = 1 Entonces
+			
+            Escribir "El jugador cayó. Regresando al inicio del nivel actual (Checkpoint ", checkpointActual, ")"
+			
+            // No hacemos nada más, el bucle se repite en el mismo checkpoint
+			
+		
+			
+        FinSi
+		
+		
+		
+        // 2. Si no cayó, preguntar si llegó al siguiente
+		
+        Escribir "¿Llegó al siguiente checkpoint? (1=SI / 0=NO): "
+		
+        Leer respuesta
+		
+		
+		
+        Si respuesta = 1 Entonces
+			
+            checkpointActual <- checkpointActual + 1
+			
+        SiNo
+			
+            Escribir "No llegó al siguiente, debe intentarlo de nuevo."
+			
+        FinSi
+		
+		
+		
+        // 3. Verificar si llegó a la meta
+		
+        Si checkpointActual > totalCheckpoints Entonces
+			
+            jugadorLlegaMeta <- VERDADERO
+			
+        FinSi
+		
+		
+		
+    FinMientras
+	
+	
+	
+    // Simulando el fin del tiempo
+	
+    tiempoFin <- 150.5 // Ejemplo de tiempo
+	
+    tiempoTotal <- tiempoFin - tiempoInicio
+	
+	
+	
+    Escribir "----- ¡HAS COMPLETADO EL PARKOUR! -----"
+	
+    Escribir "Tiempo total simulado: ", tiempoTotal, " unidades"
+
+	
+
+FinProceso
